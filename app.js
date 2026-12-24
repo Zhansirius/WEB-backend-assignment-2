@@ -12,11 +12,6 @@ app.use(logger);
 // Modular routes
 app.use('/api/profiles', profileRoutes);
 
-// Temporary route to test 500 error handling (remove after screenshot)
-app.get('/api/test-error', (req, res, next) => {
-  next(new Error('Forced test error'));
-});
-
 // 404 handler for unknown routes
 app.use((req, res) => {
   res.status(404).json({
